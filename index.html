@@ -4,29 +4,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIP Smart Calculator</title>
+<title>VIP SMART | Official Website</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #080808, #172b35);
-    font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+  line-height: 1.6;
 }
 
-.calculator {
-    width: 340px;
-    padding: 22px;
-    background: #17212b;
-    border-radius: 22px;
-    box-shadow: 0 10px 35px #0009;
+header {
+  background: #101b32;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #00d9ff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #00d9ff;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #080d19, #102c50);
+}
+
+.hero h1 {
+  font-size: 48px;
+  color: #00d9ff;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 550px;
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #00bfe8;
+  color: #06111e;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+section {
+  padding: 70px 8%;
+  text-align: center;
 }
 
 h2 {
+  color: #00d9ff;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.about p {
+  max-width: 700px;
+  margin: auto;
+  color: #ccc;
+}
+
+.services {
+  background: #101b32;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #172640;
+  padding: 30px 20px;
+  border-radius: 12px;
+  border: 1px solid #24466a;
+}
+
+.card h3 {
+  color: #00d9ff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #ccc;
+}
+
+.contact p {
+  color: #ccc;
+  margin: 10px;
+}
+
+footer {
+  background: #101b32;
+  padding: 25px;
+  text-align: center;
+  color: #aaa;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav a {
+    margin: 0 5px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VIP SMART</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>WELCOME TO VIP SMART</h1>
+
+  <p>
+    Welcome to VIP SMART, your destination for
+    creativity, technology and smart digital solutions.
+  </p>
+
+  <a href="#about" class="btn">Explore More</a>
+</div>
+
+<section class="about" id="about">
+  <h2>About Us</h2>
+
+  <p>
+    Welcome to VIP SMART. We are passionate about
+    technology, creativity and digital innovation.
+    Our goal is to create useful digital experiences
+    and inspire people through technology.
+  </p>
+</section>
+
+<section class="services" id="services">
+  <h2>Our Services</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Web Development</h3>
+      <p>Creative and modern website development.</p>
+    </div>
+
+    <div class="card">
+      <h3>Mobile Apps</h3>
+      <p>Building useful and simple mobile applications.</p>
+    </div>
+
+    <div class="card">
+      <h3>Digital Solutions</h3>
+      <p>Smart ideas and digital technology solutions.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <h2>My Projects</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>VIP SMART Calculator</h3>
+      <p>A simple calculator project.</p>
+    </div>
+
+    <div class="card">
+      <h3>VIP ABSUM</h3>
+      <p>My personal creative and technology brand.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+
+  <p>Thank you for visiting VIP SMART.</p>
+  <p>We welcome your questions and messages.</p>
+  <p>Location: Nigeria</p>
+</section>
+
+<footer>
+  <p>VIP SMART | VIP ABSUM © 2026</p>
+  <p>All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
