@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0755c9">
+<title>VIP SMART Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eaf1ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 15px;
+}
+
+.app {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #0002;
+}
+
+h1 {
+  text-align: center;
+  color: #0755c9;
+  margin: 5px 0;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+#display {
+  width: 100%;
+  height: 85px;
+  border: none;
+  border-radius: 12px;
+  background: #102b52;
+  color: white;
+  font-size: 32px;
+  text-align: right;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 65px;
+  border: none;
+  border-radius: 12px;
+  background: #eaf1ff;
+  color: #102b52;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.operator {
+  background: #0755c9;
+  color: white;
+}
+
+.clear {
+  background: #e74c3c;
+  color: white;
+}
+
+.equal {
+  background: #13a36f;
+  color: white;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>VIP SMART</h1>
+<p class="subtitle">SMART CALCULATOR</p>
+
+<input id="display" value="0" readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">AC</button>
+<button onclick="deleteLast()">DEL</button>
+<button class="operator" onclick="add('%')">%</button>
+<button class="operator" onclick="add('/')">÷</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="operator" onclick="add('*')">×</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="operator" onclick="add('-')">−</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="clearDisplay()">C</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+
+<footer>
+© 2026 VIP SMART. All Rights Reserved.
+</footer>
+
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function add(value) {
+  if (display.value === "Error") {
+    display.value = "0";
+  }
+
+  if (display.value === "0" && "0123456789.".includes(value)) {
+    display.value = value;
+  } else {
+    display.value += value;
+  }
+}
+
+function clearDisplay() {
+  display.value = "0";
+}
+
+function deleteLast() {
+  display.value = display.value.slice(0, -1) || "0";
+}
+
+function calculate() {
+  try {
+    const expression = display.value;
+
+    if (!/^[0-9+\-*/%.() ]+$/.test(expression)) {
+      throw new Error("Invalid");
+    }
+
+    const result = Function(
+      '"use strict"; return (' + expression + ')'
+    )();
+
+    if (!Number.isFinite(result)) {
+      throw new Error("Invalid");
+    }
+
+    display.value = String(
+      Number(result.toPrecision(12))
+    );
+
+  } catch (error) {
+    display.value = "Error";
+  }
+}
+</script>
+
+</body>
+</html>
