@@ -1,0 +1,12 @@
+
+{
+  "name": "VIP SMART Calculator",
+  "short_name": "VIP SMART",
+  "description": "A simple and powerful offline calculator by VIP SMART.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaf1ff",
+  "theme_color": "#0755bd"
+}
