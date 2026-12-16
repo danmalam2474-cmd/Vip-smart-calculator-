@@ -1,25 +1,21 @@
+
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
+  "id": "./",
+  "name": "VIP SMART Calculator",
+  "short_name": "VIP SMART",
+  "description": "VIP SMART Calculator - A fast, simple calculator that works offline.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "name": "danmalam2474-cmd.github",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "danmalam2474-cmd.github",
-  "start_url": "/",
-  "theme_color": "#0755c9",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0755bd",
   "icons": [
     {
-      "src": "https://danmalam2474-cmd.github.io/Vip-smart-calculator-/icon.svg",
+      "src": "./icon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
-      "isSquare": false,
-      "isPng": false,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
+      "purpose": "any"
     }
   ]
 }
